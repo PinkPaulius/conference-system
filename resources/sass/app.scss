@@ -1,0 +1,8 @@
+// Bootstrap (SCSS)
+@import "~bootstrap/scss/bootstrap";
+
+// SweetAlert2 styles
+@import "~sweetalert2/dist/sweetalert2.min.css";
+
+// Small global tweak so content isn't hidden behind the navbar we'll add later
+body { padding-top: 4.5rem; }
