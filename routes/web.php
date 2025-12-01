@@ -1,33 +1,50 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Services\UserService;
-use App\Services\ConferenceService;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\Admin\HomeController as AdminHome;
+use App\Http\Controllers\Admin\UsersController as AdminUsers;
+use App\Http\Controllers\Admin\ConferencesController as AdminConferences;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// Main home page
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/', function () {
-    return view('welcome');
+// Client subsystem
+Route::prefix('client')->name('client.')->middleware('fake:client')->group(function () {
+    Route::get('conferences', [ClientController::class, 'index'])->name('conferences.index');
+    Route::get('conferences/{id}', [ClientController::class, 'show'])->name('conferences.show');
+    Route::post('conferences/{id}/register', [ClientController::class, 'register'])->name('conferences.register');
 });
 
-// Quick check: middleware sets a user for each role and shares it
-Route::get('/whoami-client', function (UserService $users) {
-    return $users->find((int) session('current_user_id'));
-})->middleware('fake:client');
+// Employee subsystem
+Route::prefix('employee')->name('employee.')->middleware('fake:employee')->group(function () {
+    Route::get('conferences', [EmployeeController::class, 'index'])->name('conferences.index');
+    Route::get('conferences/{id}', [EmployeeController::class, 'show'])->name('conferences.show');
+});
 
-Route::get('/whoami-employee', function (UserService $users) {
-    return $users->find((int) session('current_user_id'));
-})->middleware('fake:employee');
+// Admin subsystem
+Route::prefix('admin')->name('admin.')->middleware('fake:admin')->group(function () {
+    Route::get('/', [AdminHome::class, 'index'])->name('home');
 
-Route::get('/whoami-admin', function (UserService $users) {
-    return $users->find((int) session('current_user_id'));
-})->middleware('fake:admin');
+    // Users management
+    Route::get('users', [AdminUsers::class, 'index'])->name('users.index');
+    Route::get('users/{id}/edit', [AdminUsers::class, 'edit'])->name('users.edit');
+    Route::post('users/{id}', [AdminUsers::class, 'update'])->name('users.update');
+
+    // Conferences management
+    Route::get('conferences', [AdminConferences::class, 'index'])->name('conferences.index');
+    Route::get('conferences/create', [AdminConferences::class, 'create'])->name('conferences.create');
+    Route::post('conferences', [AdminConferences::class, 'store'])->name('conferences.store');
+    Route::get('conferences/{id}/edit', [AdminConferences::class, 'edit'])->name('conferences.edit');
+    Route::put('conferences/{id}', [AdminConferences::class, 'update'])->name('conferences.update');
+    Route::delete('conferences/{id}', [AdminConferences::class, 'destroy'])->name('conferences.destroy');
+});
+
+Route::get('/lang/{locale}', function ($locale) {
+    if (in_array($locale, ['lt', 'en'])) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('lang.switch');

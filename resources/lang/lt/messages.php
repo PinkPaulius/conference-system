@@ -51,6 +51,7 @@ return [
         'updated_success' => 'Konferencija atnaujinta.',
         'deleted_success' => 'Konferencija ištrinta.',
         'registered_success' => 'Sėkmingai užsiregistravote į konferenciją.',
+        'no_registered' => 'Nėra užsiregistravusių',
     ],
     'buttons' => [
         'back' => 'Atgal',

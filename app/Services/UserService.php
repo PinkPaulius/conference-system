@@ -14,8 +14,8 @@ class UserService
         if (!session()->has('users')) {
             session([
                 'users' => [
-                    ['id' => 1, 'first_name' => 'Jonas',  'last_name' => 'Jonauskas', 'email' => 'client1@example.com',  'role' => 'client'],
-                    ['id' => 2, 'first_name' => 'Ieva',   'last_name' => 'Ievaitė',    'email' => 'employee1@example.com','role' => 'employee'],
+                    ['id' => 1, 'first_name' => 'Rokas',  'last_name' => 'Rokauskis', 'email' => 'client1@example.com',  'role' => 'client'],
+                    ['id' => 2, 'first_name' => 'Laura',   'last_name' => 'Lauraityte',    'email' => 'employee1@example.com','role' => 'employee'],
                     ['id' => 3, 'first_name' => 'Admin',  'last_name' => 'User',       'email' => 'admin@example.com',   'role' => 'admin'],
                     ['id' => 4, 'first_name' => 'Mantas', 'last_name' => 'Mantaitis',  'email' => 'client2@example.com', 'role' => 'client'],
                 ]
