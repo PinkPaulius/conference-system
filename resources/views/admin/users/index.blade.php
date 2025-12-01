@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <div class="glass-card">
     <h2>{{ __('messages.users.title') }}</h2>
     <table class="table table-striped">
         <thead>
@@ -29,4 +30,5 @@
         </tbody>
     </table>
     <a href="{{ route('admin.home') }}" class="btn btn-link">{{ __('messages.buttons.back') }}</a>
+    </div>
 @endsection

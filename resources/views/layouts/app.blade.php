@@ -35,6 +35,18 @@
                 </li>
             </ul>
             <div class="d-flex align-items-center text-white">
+                <!-- Language Switcher -->
+                <div class="btn-group me-3" role="group">
+                    <a href="{{ route('lang.switch', 'lt') }}"
+                       class="btn btn-sm {{ app()->getLocale() == 'lt' ? 'btn-light' : 'btn-outline-light' }}">
+                        LT
+                    </a>
+                    <a href="{{ route('lang.switch', 'en') }}"
+                       class="btn btn-sm {{ app()->getLocale() == 'en' ? 'btn-light' : 'btn-outline-light' }}">
+                        EN
+                    </a>
+                </div>
+
                 @if(!empty($currentUser))
                     <span class="me-2">{{ $currentUser['first_name'] }} {{ $currentUser['last_name'] }}</span>
                 @endif

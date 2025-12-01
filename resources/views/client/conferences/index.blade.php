@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <div class="glass-card">
     <h2>{{ __('messages.conferences.list') }}</h2>
     <table class="table table-striped">
         <thead>
@@ -26,4 +27,5 @@
         @endforeach
         </tbody>
     </table>
+    </div>
 @endsection

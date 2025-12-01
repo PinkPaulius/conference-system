@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <div class="glass-card">
     <h2>{{ __('messages.users.edit') }}: {{ $user['first_name'] }} {{ $user['last_name'] }}</h2>
 
     <form method="post" action="{{ route('admin.users.update', $user['id']) }}" class="mt-3">
@@ -30,4 +31,5 @@
         <button type="submit" class="btn btn-primary">{{ __('messages.buttons.save') }}</button>
         <a href="{{ route('admin.users.index') }}" class="btn btn-link">{{ __('messages.buttons.back') }}</a>
     </form>
+    </div>
 @endsection

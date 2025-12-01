@@ -1,8 +1,322 @@
+// Custom color scheme - Dark mode with accent colors
+$primary: #00d4ff;    // Cyan
+$secondary: #ff6b6b;  // Coral red
+$success: #51cf66;    // Green
+$dark: #212529;       // Keep dark
+$danger: #ff6b6b;     // Red
+$warning: #ffd43b;    // Yellow
+$info: #74c0fc;       // Light blue
+
 // Bootstrap (SCSS)
 @import "~bootstrap/scss/bootstrap";
 
 // SweetAlert2 styles
 @import "~sweetalert2/dist/sweetalert2.min.css";
 
-// Small global tweak so content isn't hidden behind the navbar we'll add later
-body { padding-top: 4.5rem; }
+// Google Font for unique typography
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+// Custom styles
+body {
+    padding-top: 4.5rem;
+    font-family: 'Inter', sans-serif;
+    background: #0f0f0f;
+    background-image:
+        radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.15) 0px, transparent 0%),
+        radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.15) 0px, transparent 50%),
+        radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 0.15) 0px, transparent 50%),
+        radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 0.15) 0px, transparent 50%),
+        radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.15) 0px, transparent 50%),
+        radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.15) 0px, transparent 50%),
+        radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.15) 0px, transparent 50%);
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+// Container styling
+main.container {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+// Glassmorphism effect for all content cards
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.37),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+// Navbar with glassmorphism
+.navbar {
+    background: rgba(15, 15, 15, 0.8) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    background: linear-gradient(45deg, #00d4ff, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.5rem;
+}
+
+// Custom buttons with gradient borders
+.btn {
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+
+    &.btn-primary {
+        background: linear-gradient(45deg, #00d4ff, #0099cc);
+        border: none;
+        color: white;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+    }
+
+    &.btn-secondary {
+        background: linear-gradient(45deg, #ff6b6b, #ff5252);
+        border: none;
+        color: white;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+    }
+
+    &.btn-dark {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+    }
+
+    &.btn-outline-light {
+        color: #00d4ff;
+        border-color: rgba(0, 212, 255, 0.5);
+
+        &:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+    }
+}
+
+// Language switcher - unique toggle style
+.btn-group[role="group"] {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 2px;
+
+    .btn {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        border-radius: 30px;
+        padding: 4px 12px;
+        font-size: 0.875rem;
+
+        &.btn-light {
+            background: #00d4ff;
+            color: #0f0f0f;
+        }
+
+        &.btn-outline-light {
+            &:hover {
+                background: rgba(0, 212, 255, 0.2);
+                color: #00d4ff;
+            }
+        }
+    }
+}
+
+// Home page hero with animated gradient
+.hero-section {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    border-radius: 30px;
+    padding: 3rem;
+    color: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+    h1 {
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    hr {
+        border-color: rgba(255, 255, 255, 0.3);
+        margin: 2rem 0;
+    }
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+// Tables with dark theme
+.table {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    color: #e0e0e0;
+
+    thead {
+        background: rgba(0, 212, 255, 0.1);
+
+        th {
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 1.2rem 1rem;  // ADD THIS - more padding for headers
+        }
+    }
+
+    tbody {
+        tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+
+            &:hover {
+                background: rgba(0, 212, 255, 0.05);
+            }
+
+            td {
+                border: none;
+                padding: 1.2rem 1rem;  // CHANGE THIS - was 1rem 0.75rem
+                vertical-align: middle;  // ADD THIS - centers content vertically
+            }
+        }
+    }
+}
+
+// Forms with dark theme
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #e0e0e0;
+    transition: all 0.3s;
+
+    &:focus {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #00d4ff;
+        box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        color: white;
+    }
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+.form-label {
+    color: #00d4ff;
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+// List groups with dark theme
+.list-group-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+    transition: all 0.3s;
+
+    &.list-group-item-action:hover {
+        background: rgba(0, 212, 255, 0.1);
+        border-color: rgba(0, 212, 255, 0.3);
+        transform: translateX(5px);
+    }
+}
+
+// Alerts
+.alert {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #e0e0e0;
+
+    &.alert-danger {
+        background: rgba(255, 107, 107, 0.1);
+        border-color: rgba(255, 107, 107, 0.3);
+        color: #ff6b6b;
+    }
+
+    &.alert-success {
+        background: rgba(81, 207, 102, 0.1);
+        border-color: rgba(81, 207, 102, 0.3);
+        color: #51cf66;
+    }
+}
+
+// Card styling
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    color: #e0e0e0;
+}
+
+// Make text readable on dark background
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+}
+
+p, span, div {
+    color: #e0e0e0;
+}
+
+a {
+    color: #00d4ff;
+
+    &:hover {
+        color: #66e2ff;
+    }
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 5px;
+
+    &:hover {
+        background: rgba(0, 212, 255, 0.5);
+    }
+}
