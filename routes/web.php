@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Services\UserService;
+use App\Services\ConferenceService;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +18,16 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Quick check: middleware sets a user for each role and shares it
+Route::get('/whoami-client', function (UserService $users) {
+    return $users->find((int) session('current_user_id'));
+})->middleware('fake:client');
+
+Route::get('/whoami-employee', function (UserService $users) {
+    return $users->find((int) session('current_user_id'));
+})->middleware('fake:employee');
+
+Route::get('/whoami-admin', function (UserService $users) {
+    return $users->find((int) session('current_user_id'));
+})->middleware('fake:admin');
