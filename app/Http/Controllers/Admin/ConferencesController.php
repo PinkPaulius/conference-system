@@ -38,6 +38,11 @@ class ConferencesController extends Controller
             ->with('status', __('messages.conferences.created_success'));
     }
 
+    /**
+     * @param ConferenceService $conferences
+     * @param int $id
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     */
     public function edit(ConferenceService $conferences, int $id)
     {
         $conference = $conferences->find($id);

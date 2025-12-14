@@ -11,29 +11,29 @@ use App\Http\Controllers\Admin\ConferencesController as AdminConferences;
 // Main home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Client subsystem
+// Client
 Route::prefix('client')->name('client.')->middleware('fake:client')->group(function () {
     Route::get('conferences', [ClientController::class, 'index'])->name('conferences.index');
     Route::get('conferences/{id}', [ClientController::class, 'show'])->name('conferences.show');
     Route::post('conferences/{id}/register', [ClientController::class, 'register'])->name('conferences.register');
 });
 
-// Employee subsystem
+// Employee
 Route::prefix('employee')->name('employee.')->middleware('fake:employee')->group(function () {
     Route::get('conferences', [EmployeeController::class, 'index'])->name('conferences.index');
     Route::get('conferences/{id}', [EmployeeController::class, 'show'])->name('conferences.show');
 });
 
-// Admin subsystem
+// Admin
 Route::prefix('admin')->name('admin.')->middleware('fake:admin')->group(function () {
     Route::get('/', [AdminHome::class, 'index'])->name('home');
 
-    // Users management
+    // Users
     Route::get('users', [AdminUsers::class, 'index'])->name('users.index');
     Route::get('users/{id}/edit', [AdminUsers::class, 'edit'])->name('users.edit');
     Route::post('users/{id}', [AdminUsers::class, 'update'])->name('users.update');
 
-    // Conferences management
+    // Conferences
     Route::get('conferences', [AdminConferences::class, 'index'])->name('conferences.index');
     Route::get('conferences/create', [AdminConferences::class, 'create'])->name('conferences.create');
     Route::post('conferences', [AdminConferences::class, 'store'])->name('conferences.store');

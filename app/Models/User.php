@@ -12,33 +12,59 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
         'password',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    // Relationship with roles
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class, 'user_roles');
+    }
+
+    // Relationship with conferences (registrations)
+    public function conferences()
+    {
+        return $this->belongsToMany(Conference::class, 'user_conferences');
+    }
+
+    // Check if user has a specific role
+    public function hasRole($roleName)
+    {
+        return $this->roles()->where('name', $roleName)->exists();
+    }
+
+    // Helper methods for role checking
+    public function isAdmin()
+    {
+        return $this->hasRole('admin');
+    }
+
+    public function isEmployee()
+    {
+        return $this->hasRole('employee');
+    }
+
+    public function isClient()
+    {
+        return $this->hasRole('client');
+    }
+
+    // Get full name attribute
+    public function getFullNameAttribute()
+    {
+        return "{$this->first_name} {$this->last_name}";
+    }
 }
