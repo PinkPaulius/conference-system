@@ -7,25 +7,35 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\Admin\HomeController as AdminHome;
 use App\Http\Controllers\Admin\UsersController as AdminUsers;
 use App\Http\Controllers\Admin\ConferencesController as AdminConferences;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 
 // Main home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Authentication routes
+Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('login', [LoginController::class, 'login']);
+Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('register', [RegisterController::class, 'register']);
+
+
 // Client
-Route::prefix('client')->name('client.')->middleware('fake:client')->group(function () {
+Route::prefix('client')->name('client.')->middleware('role:client,employee,admin')->group(function () {
     Route::get('conferences', [ClientController::class, 'index'])->name('conferences.index');
     Route::get('conferences/{id}', [ClientController::class, 'show'])->name('conferences.show');
     Route::post('conferences/{id}/register', [ClientController::class, 'register'])->name('conferences.register');
 });
 
 // Employee
-Route::prefix('employee')->name('employee.')->middleware('fake:employee')->group(function () {
+Route::prefix('employee')->name('employee.')->middleware('role:employee,admin')->group(function () {
     Route::get('conferences', [EmployeeController::class, 'index'])->name('conferences.index');
     Route::get('conferences/{id}', [EmployeeController::class, 'show'])->name('conferences.show');
 });
 
 // Admin
-Route::prefix('admin')->name('admin.')->middleware('fake:admin')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
     Route::get('/', [AdminHome::class, 'index'])->name('home');
 
     // Users

@@ -2,73 +2,60 @@
 
 namespace App\Http\Controllers\Admin;
 
-
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ConferenceRequest;
-use App\Services\ConferenceService;
+use App\Models\Conference;
 
 class ConferencesController extends Controller
 {
-    public function index(ConferenceService $conferences)
+    public function index()
     {
-        $items = $conferences->all();
+        $items = Conference::orderBy('date', 'asc')->orderBy('time', 'asc')->get();
         return view('admin.conferences.index', compact('items'));
     }
 
     public function create()
     {
-        $conference = [
-            'title' => '',
-            'description' => '',
-            'speakers' => '',
-            'date' => '',
-            'time' => '',
-            'address' => '',
-        ];
-        return view('admin.conferences.create', compact('conference'));
+        return view('admin.conferences.create');
     }
 
-    public function store(ConferenceRequest $request, ConferenceService $conferences)
+    public function store(ConferenceRequest $request)
     {
-        $data = $request->validated();
-        $conferences->create($data);
+        Conference::create($request->validated());
 
         return redirect()
             ->route('admin.conferences.index')
             ->with('status', __('messages.conferences.created_success'));
     }
 
-    /**
-     * @param ConferenceService $conferences
-     * @param int $id
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
-     */
-    public function edit(ConferenceService $conferences, int $id)
+    public function edit($id)
     {
-        $conference = $conferences->find($id);
-        abort_unless($conference, 404);
+        $conference = Conference::findOrFail($id);
         return view('admin.conferences.edit', compact('conference'));
     }
 
-    public function update(ConferenceRequest $request, ConferenceService $conferences, int $id)
+    public function update(ConferenceRequest $request, $id)
     {
-        $data = $request->validated();
-        $updated = $conferences->update($id, $data);
-        abort_unless($updated, 404);
+        $conference = Conference::findOrFail($id);
+        $conference->update($request->validated());
 
         return redirect()
             ->route('admin.conferences.index')
             ->with('status', __('messages.conferences.updated_success'));
     }
 
-    public function destroy(ConferenceService $conferences, int $id)
+    public function destroy($id)
     {
-        $ok = $conferences->delete($id);
-        if (!$ok) {
+        $conference = Conference::findOrFail($id);
+
+        if ($conference->isPast()) {
             return redirect()
                 ->route('admin.conferences.index')
                 ->with('error', __('messages.conferences.cannot_delete_past'));
         }
+
+        $conference->delete();
+
         return redirect()
             ->route('admin.conferences.index')
             ->with('status', __('messages.conferences.deleted_success'));

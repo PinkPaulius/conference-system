@@ -2,29 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ConferenceService;
-use App\Services\UserService;
+use App\Models\Conference;
 
 class EmployeeController extends Controller
 {
-    public function index(ConferenceService $conferences)
+    public function index()
     {
-        $items = $conferences->all();
+        $items = Conference::orderBy('date', 'asc')->orderBy('time', 'asc')->get();
         return view('employee.conferences.index', compact('items'));
     }
 
-    public function show(ConferenceService $conferences, UserService $users, int $id)
+    public function show($id)
     {
-        $conf = $conferences->find($id);
-        abort_unless($conf, 404);
-
-        $registered = [];
-        foreach ($conf['registered_user_ids'] as $uid) {
-            $u = $users->find($uid);
-            if ($u) {
-                $registered[] = $u;
-            }
-        }
+        $conf = Conference::with('users')->findOrFail($id);
+        $registered = $conf->users;
 
         return view('employee.conferences.show', compact('conf', 'registered'));
     }

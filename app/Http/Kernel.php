@@ -65,5 +65,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'fake' => \App\Http\Middleware\SetFakeUser::class,
+        'role' => \App\Http\Middleware\CheckRole::class,
     ];
 }

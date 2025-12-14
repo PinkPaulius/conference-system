@@ -3,35 +3,33 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\UserService;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UsersController extends Controller
 {
-    public function index(UserService $users)
+    public function index()
     {
-        $items = $users->all();
+        $items = User::with('roles')->get();
         return view('admin.users.index', compact('items'));
     }
 
-    public function edit(UserService $users, int $id)
+    public function edit($id)
     {
-        $user = $users->find($id);
-        abort_unless($user, 404);
+        $user = User::findOrFail($id);
         return view('admin.users.edit', compact('user'));
     }
 
-    public function update(UserService $users, Request $request, int $id)
+    public function update(Request $request, $id)
     {
-        // Server-side validation (required fields)
         $data = $request->validate([
-            'first_name' => ['required', 'string'],
-            'last_name'  => ['required', 'string'],
-            'email'      => ['required', 'email'],
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name'  => ['required', 'string', 'max:255'],
+            'email'      => ['required', 'email', 'unique:users,email,' . $id],
         ]);
 
-        $updated = $users->update($id, $data);
-        abort_unless($updated, 404);
+        $user = User::findOrFail($id);
+        $user->update($data);
 
         return redirect()
             ->route('admin.users.index')

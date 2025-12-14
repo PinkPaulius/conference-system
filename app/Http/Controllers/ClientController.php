@@ -2,28 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ConferenceService;
+use App\Models\Conference;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ClientController extends Controller
 {
-    public function index(ConferenceService $conferences)
+    public function index()
     {
-        $items = $conferences->all();
+        $items = Conference::orderBy('date', 'asc')->orderBy('time', 'asc')->get();
         return view('client.conferences.index', compact('items'));
     }
 
-    public function show(ConferenceService $conferences, int $id)
+    public function show($id)
     {
-        $conf = $conferences->find($id);
-        abort_unless($conf, 404);
+        $conf = Conference::findOrFail($id);
         return view('client.conferences.show', compact('conf'));
     }
 
-    public function register(ConferenceService $conferences, int $id)
+    public function register(Request $request, $id)
     {
-        $currentUserId = session('current_user_id');
-        $conf = $conferences->register($id, (int)$currentUserId);
-        abort_unless($conf, 404);
+        $conference = Conference::findOrFail($id);
+
+        // Use the authenticated user
+        $user = Auth::user();
+
+        // Check if already registered
+        if (!$conference->users()->where('user_id', $user->id)->exists()) {
+            $conference->users()->attach($user->id);
+        }
 
         return redirect()
             ->route('client.conferences.show', $id)
